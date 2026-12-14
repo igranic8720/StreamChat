@@ -1,0 +1,10 @@
+/* Shared by the OBS overlays: transparent page, nothing scrolls. */
+html,
+body {
+	background: transparent !important;
+	background-color: rgba(0, 0, 0, 0) !important;
+	color-scheme: normal;
+	margin: 0;
+	overflow: hidden;
+	font-family: system-ui, sans-serif;
+}

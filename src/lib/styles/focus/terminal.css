@@ -1,0 +1,87 @@
+/* Terminal: green-on-black console with scanlines, a title strip and a blinking block cursor. */
+.stage[data-style='terminal'] .card {
+	padding: calc(4.6 * var(--u)) calc(2.6 * var(--u)) calc(3 * var(--u));
+	border: calc(0.3 * var(--u)) solid #33ff77;
+	border-radius: 0;
+	background:
+		linear-gradient(#33ff77, #33ff77) top / 100% calc(2.8 * var(--u)) no-repeat,
+		repeating-linear-gradient(transparent 0 0.3vh, rgba(51, 255, 119, 0.07) 0.3vh 0.6vh),
+		rgba(2, 10, 4, 0.94);
+	box-shadow: 0 0 calc(1.4 * var(--u)) rgba(51, 255, 119, 0.35);
+}
+.stage[data-style='terminal'] .card::before {
+	content: '> chat.log';
+	position: absolute;
+	top: calc(0.45 * var(--u));
+	left: calc(1.4 * var(--u));
+	color: #02140a;
+	font: 700 calc(1.9 * var(--u)) / 1 ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+}
+.stage[data-style='terminal'] .card:not(.leaving) {
+	animation: focus-terminal-in 450ms steps(9) backwards;
+}
+.stage[data-style='terminal'] .card.leaving {
+	animation: focus-terminal-out 350ms steps(7) both;
+}
+.stage[data-style='terminal'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='terminal'] .bar {
+	left: calc(2.6 * var(--u));
+	right: calc(2.6 * var(--u));
+	bottom: calc(0.9 * var(--u));
+	height: calc(1 * var(--u));
+	background: repeating-linear-gradient(90deg, #33ff77 0 calc(1.2 * var(--u)), transparent 0 calc(1.7 * var(--u)));
+	box-shadow: none;
+	animation: focus-terminal-drain var(--bar) steps(40) 450ms both;
+}
+.stage[data-style='terminal'] p {
+	color: #7dffa6;
+	font-family: ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+	letter-spacing: 0;
+	text-shadow: 0 0 0.25em rgba(51, 255, 119, 0.55);
+}
+.stage[data-style='terminal'] p > span::after {
+	content: '';
+	display: inline-block;
+	width: 0.5em;
+	height: 0.95em;
+	margin-left: 0.15em;
+	vertical-align: -0.12em;
+	background: #7dffa6;
+	animation: focus-terminal-blink 1s steps(1) infinite;
+}
+.stage[data-style='terminal'] b {
+	text-shadow: 0 0 0.25em currentColor;
+}
+.stage[data-style='terminal'] b::after {
+	content: ' $';
+	color: #33ff77;
+}
+@keyframes focus-terminal-in {
+	from {
+		clip-path: inset(-10% 100% -10% -10%);
+	}
+	to {
+		clip-path: inset(-10% -10% -10% -10%);
+	}
+}
+@keyframes focus-terminal-out {
+	from {
+		clip-path: inset(-10% -10% -10% -10%);
+	}
+	to {
+		opacity: 0;
+		clip-path: inset(50% -10% 50% -10%);
+	}
+}
+@keyframes focus-terminal-drain {
+	to {
+		transform: scaleX(0);
+	}
+}
+@keyframes focus-terminal-blink {
+	50% {
+		opacity: 0;
+	}
+}

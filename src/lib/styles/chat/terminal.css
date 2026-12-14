@@ -1,0 +1,33 @@
+/* Terminal: square green-bordered console lines with scanlines and a $ prompt. */
+.view[data-style='terminal'] ul {
+	gap: calc(0.5 * var(--u));
+}
+.view[data-style='terminal'] li {
+	padding: calc(0.5 * var(--u)) calc(1.4 * var(--u));
+	border: calc(0.25 * var(--u)) solid #33ff77;
+	background:
+		repeating-linear-gradient(transparent 0 0.3vh, rgba(51, 255, 119, 0.07) 0.3vh 0.6vh),
+		rgba(2, 10, 4, 0.94);
+	color: #7dffa6;
+	font-family: ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+	font-size: calc(3.1 * var(--u));
+	font-weight: 500;
+	line-height: 1.3;
+	text-shadow: 0 0 0.25em rgba(51, 255, 119, 0.55);
+}
+.view[data-style='terminal'] li > svg {
+	width: 0.95em;
+	height: 0.95em;
+	vertical-align: -0.12em;
+	margin-right: 0.6em;
+	filter: none;
+}
+.view[data-style='terminal'] li > b {
+	font-weight: 700;
+	margin-right: 0.6em;
+	text-shadow: 0 0 0.25em currentColor;
+}
+.view[data-style='terminal'] li > b::after {
+	content: ' $';
+	color: #33ff77;
+}

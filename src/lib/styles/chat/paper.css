@@ -1,0 +1,37 @@
+/* Paper: cream ruled note slips with a red margin line and a bit of tape, set in serif. */
+.view[data-style='paper'] ul {
+	gap: calc(1 * var(--u));
+}
+.view[data-style='paper'] li {
+	align-self: flex-start;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: calc(0.9 * var(--u)) calc(2 * var(--u)) calc(0.9 * var(--u)) calc(4.6 * var(--u));
+	border-radius: calc(0.3 * var(--u));
+	/* Layers: tape, margin line, one rule under each text line, paper. */
+	background:
+		linear-gradient(rgba(214, 190, 120, 0.85), rgba(214, 190, 120, 0.85)) top center / calc(9 * var(--u))
+			calc(0.8 * var(--u)) no-repeat,
+		linear-gradient(90deg, transparent calc(2.8 * var(--u)), #d9534f 0 calc(3.1 * var(--u)), transparent 0),
+		repeating-linear-gradient(transparent 0 1.17em, rgba(60, 100, 170, 0.22) 0 1.25em) 0 calc(0.9 * var(--u)),
+		#f7f0dc;
+	color: #2a241b;
+	font-family: Georgia, 'Times New Roman', 'DejaVu Serif', serif;
+	font-size: calc(3.4 * var(--u));
+	font-weight: 500;
+	text-shadow: none;
+}
+.view[data-style='paper'] li > svg {
+	filter: none;
+}
+.view[data-style='paper'] li > b {
+	color: #8a2b20 !important;
+	margin-right: 0.35em;
+}
+.view[data-style='paper'] li > b::after {
+	content: ' \2014';
+	color: #6b5f4a;
+}
+.view[data-style='paper'] li > span.action {
+	color: #2a241b !important;
+}

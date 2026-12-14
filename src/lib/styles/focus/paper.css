@@ -1,0 +1,72 @@
+/* Paper: cream ruled note with a margin line and a strip of tape, dropped onto the screen. */
+.stage[data-style='paper'] .card {
+	overflow: visible;
+	padding: calc(2.6 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)) calc(5.4 * var(--u));
+	border: 0;
+	border-radius: calc(0.3 * var(--u));
+	background:
+		linear-gradient(90deg, transparent calc(3.4 * var(--u)), #d9534f 0 calc(3.7 * var(--u)), transparent 0),
+		repeating-linear-gradient(transparent 0 calc(3.4 * var(--u)), rgba(60, 100, 170, 0.22) 0 calc(3.6 * var(--u))),
+		#f7f0dc;
+	box-shadow: 0 calc(0.7 * var(--u)) calc(1.6 * var(--u)) rgba(0, 0, 0, 0.5);
+	transform: rotate(0.5deg);
+}
+/* Tape. */
+.stage[data-style='paper'] .card::before {
+	content: '';
+	position: absolute;
+	top: calc(-1.2 * var(--u));
+	left: calc(50% - 8 * var(--u));
+	width: calc(16 * var(--u));
+	height: calc(3 * var(--u));
+	background: rgba(222, 205, 150, 0.8);
+	transform: rotate(-2deg);
+}
+.stage[data-style='paper'] .card:not(.leaving) {
+	animation: focus-paper-in 450ms cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+}
+.stage[data-style='paper'] .card.leaving {
+	animation: focus-paper-out 400ms ease-in both;
+}
+.stage[data-style='paper'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='paper'] .bar {
+	left: calc(5.4 * var(--u));
+	right: calc(3 * var(--u));
+	bottom: calc(1.1 * var(--u));
+	height: calc(0.4 * var(--u));
+	border-radius: 1em;
+	background: #3a3226;
+	box-shadow: none;
+	opacity: 0.55;
+}
+.stage[data-style='paper'] p {
+	color: #2a241b;
+	font-family: Georgia, 'Times New Roman', 'DejaVu Serif', serif;
+	font-weight: 500;
+	text-shadow: none;
+}
+.stage[data-style='paper'] p svg {
+	filter: none;
+}
+.stage[data-style='paper'] b {
+	color: #8a2b20 !important;
+	text-shadow: none;
+}
+.stage[data-style='paper'] b::after {
+	content: ' \2014';
+	color: #6b5f4a;
+}
+@keyframes focus-paper-in {
+	from {
+		opacity: 0;
+		transform: translateY(calc(-6 * var(--u))) rotate(-5deg) scale(1.1);
+	}
+}
+@keyframes focus-paper-out {
+	to {
+		opacity: 0;
+		transform: translate(calc(12 * var(--u)), calc(8 * var(--u))) rotate(8deg);
+	}
+}

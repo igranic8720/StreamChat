@@ -1,0 +1,24 @@
+/* Minimal: flat charcoal panel with a thin accent edge on the left. */
+.view[data-style='minimal'] li {
+	align-self: flex-start;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: calc(0.7 * var(--u)) calc(1.6 * var(--u));
+	border-left: calc(0.6 * var(--u)) solid var(--accent);
+	border-radius: calc(0.4 * var(--u));
+	background: rgba(14, 14, 17, 0.92);
+	font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+	font-size: calc(3.4 * var(--u));
+	font-weight: 500;
+	text-shadow: none;
+}
+.view[data-style='minimal'] li > svg {
+	filter: none;
+}
+.view[data-style='minimal'] li > b {
+	font-weight: 700;
+	margin-right: 0.45em;
+}
+.view[data-style='minimal'] li > b::after {
+	content: none;
+}

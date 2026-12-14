@@ -1,0 +1,62 @@
+/* Comic: white halftone panel, heavy black ink outline, hard offset shadow; slams in. */
+.stage[data-style='comic'] .card {
+	padding: calc(2.4 * var(--u)) calc(3.2 * var(--u)) calc(3 * var(--u));
+	border: calc(0.8 * var(--u)) solid #000;
+	border-radius: calc(0.6 * var(--u));
+	background:
+		radial-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 25%, transparent 27%) 0 0 /
+			calc(1.6 * var(--u)) calc(1.6 * var(--u)),
+		linear-gradient(160deg, #fff 55%, #fff3a6);
+	box-shadow: calc(1 * var(--u)) calc(1 * var(--u)) 0 #000;
+	transform: rotate(-0.5deg);
+}
+.stage[data-style='comic'] .card:not(.leaving) {
+	animation: focus-comic-in 420ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.stage[data-style='comic'] .card.leaving {
+	animation: focus-comic-out 350ms ease-in both;
+}
+.stage[data-style='comic'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='comic'] .bar {
+	height: calc(1 * var(--u));
+	border-top: calc(0.35 * var(--u)) solid #000;
+	background: var(--accent);
+	box-shadow: none;
+}
+.stage[data-style='comic'] p {
+	color: #111;
+	font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Comic Relief', cursive;
+	font-weight: 700;
+	text-shadow:
+		0 0 0.08em #fff,
+		0 0 0.15em #fff;
+}
+.stage[data-style='comic'] p svg {
+	filter: drop-shadow(0.05em 0.05em 0 #000);
+}
+.stage[data-style='comic'] b {
+	padding: 0 0.3em;
+	background: #000;
+	box-shadow: 0.14em 0.14em 0 var(--accent);
+	font-weight: 900;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+@keyframes focus-comic-in {
+	from {
+		opacity: 0;
+		transform: scale(0.3) rotate(-10deg);
+	}
+}
+@keyframes focus-comic-out {
+	30% {
+		opacity: 1;
+		transform: scale(1.04) rotate(1deg);
+	}
+	to {
+		opacity: 0;
+		transform: scale(0.3) rotate(10deg);
+	}
+}

@@ -1,0 +1,61 @@
+/* Glass: smoked frosted pane with bright bevelled edges and a colour wash; blurs in and out. */
+.stage[data-style='glass'] .card {
+	padding: calc(2.4 * var(--u)) calc(3.4 * var(--u)) calc(3.4 * var(--u));
+	border: calc(0.2 * var(--u)) solid rgba(255, 255, 255, 0.35);
+	border-radius: calc(4 * var(--u));
+	/* Kept fairly opaque: a browser source cannot blur the video behind it. */
+	background:
+		linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 45%),
+		radial-gradient(120% 140% at 0% 100%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 60%),
+		radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent2) 32%, transparent), transparent 60%),
+		rgba(24, 28, 40, 0.78);
+	box-shadow:
+		inset 0 calc(0.25 * var(--u)) 0 rgba(255, 255, 255, 0.35),
+		inset 0 calc(-0.2 * var(--u)) 0 rgba(255, 255, 255, 0.12),
+		0 calc(0.6 * var(--u)) calc(1.6 * var(--u)) rgba(0, 0, 0, 0.4);
+	backdrop-filter: blur(calc(2 * var(--u)));
+}
+.stage[data-style='glass'] .card:not(.leaving) {
+	animation: focus-glass-in 550ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.stage[data-style='glass'] .card.leaving {
+	animation: focus-glass-out 380ms ease-in both;
+}
+.stage[data-style='glass'] .quote {
+	display: none;
+}
+.stage[data-style='glass'] .bar {
+	left: calc(4 * var(--u));
+	right: calc(4 * var(--u));
+	bottom: calc(1.3 * var(--u));
+	height: calc(0.6 * var(--u));
+	border-radius: 1em;
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: none;
+}
+.stage[data-style='glass'] p {
+	font-family: system-ui, 'Segoe UI', sans-serif;
+	font-weight: 500;
+	text-shadow:
+		0 0.03em 0.08em rgba(0, 0, 0, 0.9),
+		0 0 0.3em rgba(0, 0, 0, 0.6);
+}
+.stage[data-style='glass'] b {
+	text-shadow:
+		0 0 0.06em #000,
+		0 0.03em 0.12em #000;
+}
+@keyframes focus-glass-in {
+	from {
+		opacity: 0;
+		filter: blur(calc(2 * var(--u)));
+		transform: scale(1.08);
+	}
+}
+@keyframes focus-glass-out {
+	to {
+		opacity: 0;
+		filter: blur(calc(2 * var(--u)));
+		transform: scale(0.94);
+	}
+}

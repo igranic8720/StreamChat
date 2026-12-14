@@ -1,0 +1,51 @@
+/* Minimal: flat charcoal panel, thin accent edge on the left, soft fade and slide. */
+.stage[data-style='minimal'] .card {
+	padding: calc(2 * var(--u)) calc(3 * var(--u)) calc(2.4 * var(--u));
+	border: 0;
+	border-left: calc(0.7 * var(--u)) solid var(--accent);
+	border-radius: calc(0.4 * var(--u));
+	background: rgba(14, 14, 17, 0.92);
+	box-shadow: 0 calc(0.4 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.3);
+}
+.stage[data-style='minimal'] .card:not(.leaving) {
+	animation: focus-minimal-in 400ms ease-out backwards;
+}
+.stage[data-style='minimal'] .card.leaving {
+	animation: focus-minimal-out 300ms ease-in both;
+}
+.stage[data-style='minimal'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='minimal'] .bar {
+	height: calc(0.3 * var(--u));
+	background: var(--accent);
+	box-shadow: none;
+	opacity: 0.8;
+}
+.stage[data-style='minimal'] p {
+	font-weight: 500;
+	text-shadow: none;
+}
+.stage[data-style='minimal'] p svg {
+	filter: none;
+}
+.stage[data-style='minimal'] b {
+	font-weight: 700;
+	text-shadow: none;
+}
+.stage[data-style='minimal'] b::after {
+	content: '';
+	margin-right: 0.2em;
+}
+@keyframes focus-minimal-in {
+	from {
+		opacity: 0;
+		transform: translateY(calc(2 * var(--u)));
+	}
+}
+@keyframes focus-minimal-out {
+	to {
+		opacity: 0;
+		transform: translateY(calc(2 * var(--u)));
+	}
+}

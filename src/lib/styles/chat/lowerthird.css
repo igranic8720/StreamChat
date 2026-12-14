@@ -1,0 +1,41 @@
+/* Lower third: broadcast banner, platform stripe, slanted end, condensed name above the message. */
+.view[data-style='lowerthird'] ul {
+	gap: calc(0.8 * var(--u));
+}
+.view[data-style='lowerthird'] li {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	column-gap: 0.4em;
+	align-self: flex-start;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: calc(0.7 * var(--u)) calc(4.5 * var(--u)) calc(0.9 * var(--u)) calc(2.6 * var(--u));
+	background:
+		linear-gradient(var(--accent), var(--accent2)) left / calc(1 * var(--u)) 100% no-repeat,
+		linear-gradient(100deg, #0d1220, #1c2438);
+	clip-path: polygon(0 0, 100% 0, calc(100% - 2.5 * var(--u)) 100%, 0 100%);
+	font-family: 'Roboto Condensed', 'Arial Narrow', 'Segoe UI', system-ui, sans-serif;
+	font-size: calc(3.5 * var(--u));
+	font-weight: 500;
+	text-shadow: 0 0.04em 0.08em #000;
+}
+.view[data-style='lowerthird'] li > svg {
+	width: 0.85em;
+	height: 0.85em;
+	margin: 0;
+	filter: none;
+}
+.view[data-style='lowerthird'] li > b {
+	margin: 0;
+	min-width: 0;
+	font-size: 0.85em;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+.view[data-style='lowerthird'] li > b::after {
+	content: none;
+}
+.view[data-style='lowerthird'] li > span {
+	grid-column: 1 / -1;
+}

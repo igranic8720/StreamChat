@@ -1,24 +1,21 @@
-node_modules
+# Dependencies
+node_modules/
 
-# Output
-.output
-.vercel
-.netlify
-.wrangler
-.cloudflare
-/.svelte-kit
-/build
+# Build output and packaged apps
+/.svelte-kit/
+/build/
+/dist/
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Env
+# Secrets. The app needs none; this keeps any that appear out of git.
 .env
 .env.*
-!.env.example
-!.env.test
+*.pem
+*.key
 
-# Vite
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
+# Local clutter
+*.log
+.DS_Store
+Thumbs.db
+/coverage/
+vite.config.*.timestamp-*
+.claude/settings.local.json

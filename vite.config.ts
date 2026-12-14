@@ -1,8 +1,12 @@
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+	// Listen on IPv4 loopback: OBS browser sources often resolve `localhost` to 127.0.0.1 only.
+	// Not `true`/0.0.0.0, which would expose the dev server to the whole network.
+	server: { host: '127.0.0.1' },
+	test: { include: ['src/**/*.test.ts'], environment: 'node' },
 	plugins: [
 		sveltekit({
 			compilerOptions: {
@@ -11,9 +15,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
+			// A plain Node server: `npm start`, and what the Electron app runs.
 			adapter: adapter()
 		})
 	]

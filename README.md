@@ -1,56 +1,83 @@
-# sv
+# StreamChat
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Live chat from Twitch, YouTube and Kick in one window, with two OBS browser-source overlays.
+No accounts, API keys or `.env` file: chat is read anonymously.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+## Use it
 
 ```sh
-# recreate this project
-npx sv@1.10.0 create --template minimal --types ts --install npm .
+npm install
+npm run dist     # builds dist/StreamChat-<version>.AppImage
 ```
 
-## Adding features
+Start the app, connect channels in the sidebar (a Twitch or Kick channel name, or a YouTube live
+URL), then add Browser sources in OBS using the two "Copy URL" buttons:
 
-Add features to your project with `sv add`:
+| URL | Shows |
+| --- | --- |
+| `http://127.0.0.1:5757/chat` | Live chat, transparent, scales with the source size. |
+| `http://127.0.0.1:5757/focused` | The message you clicked, with a sound. `Esc` clears it. |
+
+Start StreamChat before OBS. After that the overlays reload themselves whenever the app restarts.
+
+### Sidebar settings
+
+| Section | What it does | Default |
+| --- | --- | --- |
+| Overlay style | A look for the chat and one for the focused message (11 each), and the focused message's maximum size. | Classic, 90% |
+| Focused message | Sound, volume, and how long the message stays up. | Pop, 80%, 10s |
+| Chat speed | Slows the list, and optionally the `/chat` overlay, when chat is fast. Skipping messages is opt-in. | List: 6/s. Overlay: off |
+| Emote lane | Puts emote-only messages in their own column. | Off |
+
+The list holds still while your pointer is over it. If you scroll, it stays put until you press **Resume**.
+
+Set `STREAMCHAT_PORT` to use another port. Your saved channels and settings belong to the address,
+so changing the port starts them fresh.
+
+Kick and YouTube are read through the same unofficial public feeds their own websites use, so they
+can break when those sites change.
+
+## Work on it
+
+Needs Node 22.12 or newer.
 
 ```sh
-npx sv add
+npm run dev      # http://127.0.0.1:5173
+npm test         # unit and property tests
+npm run check    # type-check
+npm run app      # build and open the desktop app
+npm start        # after `npm run build`: the server without a window
 ```
 
-For example, to add Tailwind CSS:
+### Where things are
 
-```sh
-npx sv add tailwindcss
+```
+electron/main.js        desktop shell: starts the server, opens the window
+src/routes/             pages: control panel, /chat, /focused; endpoints under api/
+src/lib/
+  shared/               types and rules used by both server and browser
+  server/<platform>/    how each platform's chat is read and parsed
+  server/chat/          shares one connection per channel between viewers
+  server/state.ts       the values the panel shares with the overlays
+  client/               the pages' logic: chat lists, shared state, saved preferences
+  components/           panel/ settings/ overlay/ chat/
+  dom/                  Svelte actions (scrolling, text fitting, row picking)
+  styles/               panel theme; one file per overlay look in chat/ and focus/
 ```
 
-## Developing
+Tests sit next to the file they test.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### How data flows
 
-```sh
-npm run dev
+A page opens `/api/<platform>?channel=…` and receives messages as Server-Sent Events. The control
+panel publishes its choices to `/api/state`; the overlays listen there and follow along.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+### Adding things
 
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- **A platform:** add it to `Platform` (`shared/types.ts`) and `PLATFORMS` (`shared/platforms.ts`),
+  write a `Source` in `server/<name>/source.ts`, and register it in `server/chat/index.ts`. The
+  type-checker points out anything missed.
+- **An overlay look:** add its id to `STYLES` (`shared/look.ts`), create `styles/chat/<id>.css` and
+  `styles/focus/<id>.css`, and import each in the `index.css` beside it. A test checks both exist.
+- **A shared setting:** add it to `Shared` and `SHARED` (`shared/state.ts`), then give it a control
+  in `components/settings/` and a setter in `client/preferences.svelte.ts`.

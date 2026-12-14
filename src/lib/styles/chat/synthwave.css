@@ -1,0 +1,38 @@
+/* Synthwave: sunset-purple panel with a grid floor, pink border and italic chrome-pink lettering. */
+.view[data-style='synthwave'] ul {
+	gap: calc(1.1 * var(--u));
+}
+.view[data-style='synthwave'] li {
+	align-self: flex-start;
+	margin: 0 calc(0.8 * var(--u));
+	max-width: calc(100% - 1.6 * var(--u));
+	box-sizing: border-box;
+	padding: calc(0.8 * var(--u)) calc(1.8 * var(--u)) calc(1.2 * var(--u));
+	border: calc(0.3 * var(--u)) solid #ff4fd8;
+	border-radius: calc(0.8 * var(--u));
+	/* Sunset line along the bottom, then a flat grid floor above it, then the sky. */
+	background:
+		linear-gradient(90deg, #00e5ff, #ff4fd8, #ffb347) bottom / 100% calc(0.5 * var(--u)) no-repeat,
+		repeating-linear-gradient(90deg, rgba(0, 229, 255, 0.3) 0 0.08em, transparent 0.08em calc(4 * var(--u)))
+			bottom / 100% 30% no-repeat,
+		linear-gradient(#12052e 0%, #2b0a52 60%, #6d1260 100%);
+	box-shadow:
+		calc(-0.4 * var(--u)) 0 calc(1.2 * var(--u)) rgba(0, 229, 255, 0.6),
+		calc(0.4 * var(--u)) 0 calc(1.2 * var(--u)) rgba(255, 79, 216, 0.6);
+	font-family: 'Century Gothic', Futura, 'URW Gothic', 'Trebuchet MS', sans-serif;
+	font-size: calc(3.4 * var(--u));
+	font-style: italic;
+	text-shadow:
+		0 0 0.08em #12052e,
+		0.05em 0.05em 0 #c2188f,
+		0 0 0.35em #12052e;
+}
+.view[data-style='synthwave'] li > b {
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-right: 0.4em;
+	text-shadow:
+		0 0 0.08em #000,
+		0.06em 0.06em 0 #000,
+		0 0 0.5em #00e5ff;
+}

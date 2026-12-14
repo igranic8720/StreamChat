@@ -1,0 +1,32 @@
+/* Neon: near-black sign with a glowing tube border in the platform colour. */
+.view[data-style='neon'] ul {
+	gap: calc(1.4 * var(--u));
+}
+.view[data-style='neon'] li {
+	align-self: flex-start;
+	/* Leaves room at the sides for the glow. */
+	margin: 0 calc(0.8 * var(--u));
+	max-width: calc(100% - 1.6 * var(--u));
+	box-sizing: border-box;
+	padding: calc(0.8 * var(--u)) calc(1.8 * var(--u));
+	border: calc(0.3 * var(--u)) solid var(--accent);
+	border-radius: calc(2.2 * var(--u));
+	background: rgba(6, 4, 14, 0.92);
+	box-shadow:
+		0 0 calc(1 * var(--u)) var(--accent),
+		inset 0 0 calc(1.2 * var(--u)) color-mix(in srgb, var(--accent) 60%, transparent);
+	font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+	font-size: calc(3.4 * var(--u));
+	text-shadow:
+		0 0 0.06em #000,
+		0 0 0.2em var(--accent),
+		0 0 0.5em var(--accent);
+}
+.view[data-style='neon'] li > b {
+	text-transform: uppercase;
+	margin-right: 0.4em;
+	text-shadow:
+		0 0 0.06em #000,
+		0 0 0.3em currentColor,
+		0 0 0.7em currentColor;
+}

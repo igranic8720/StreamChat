@@ -1,0 +1,75 @@
+/* Neon: near-black sign with glowing tube borders in the platform colours; flickers on and off. */
+.stage[data-style='neon'] .card {
+	padding: calc(2.4 * var(--u)) calc(3.2 * var(--u)) calc(3.2 * var(--u));
+	border: calc(0.4 * var(--u)) solid var(--accent);
+	border-radius: calc(3 * var(--u));
+	background: rgba(6, 4, 14, 0.92);
+	box-shadow:
+		0 0 calc(0.6 * var(--u)) var(--accent),
+		0 0 calc(2 * var(--u)) var(--accent),
+		inset 0 0 calc(0.6 * var(--u)) var(--accent),
+		inset 0 0 calc(3 * var(--u)) color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.stage[data-style='neon'] .card:not(.leaving) {
+	animation: focus-neon-on 700ms linear backwards;
+}
+.stage[data-style='neon'] .card.leaving {
+	animation: focus-neon-off 400ms linear both;
+}
+.stage[data-style='neon'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='neon'] .bar {
+	left: calc(3 * var(--u));
+	right: calc(3 * var(--u));
+	bottom: calc(1.1 * var(--u));
+	height: calc(0.5 * var(--u));
+	border-radius: 1em;
+	background: var(--accent2);
+	box-shadow: 0 0 calc(1.2 * var(--u)) var(--accent2);
+}
+.stage[data-style='neon'] p {
+	font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+	text-shadow:
+		0 0 0.06em #000,
+		0 0 0.2em var(--accent),
+		0 0 0.5em var(--accent);
+}
+.stage[data-style='neon'] b {
+	text-transform: uppercase;
+	text-shadow:
+		0 0 0.06em #000,
+		0 0 0.3em currentColor,
+		0 0 0.7em currentColor;
+}
+@keyframes focus-neon-on {
+	0%,
+	18%,
+	32% {
+		opacity: 0;
+	}
+	10%,
+	26% {
+		opacity: 0.8;
+	}
+	44% {
+		opacity: 1;
+	}
+	52% {
+		opacity: 0.35;
+	}
+	62% {
+		opacity: 1;
+	}
+}
+@keyframes focus-neon-off {
+	25% {
+		opacity: 0.2;
+	}
+	45% {
+		opacity: 0.9;
+	}
+	100% {
+		opacity: 0;
+	}
+}

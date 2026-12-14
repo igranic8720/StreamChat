@@ -1,0 +1,140 @@
+/* Pure-black (OLED) theme in the style of the "Oled Neon" VS Code theme: black, white, neon cyan. */
+:root {
+	--bg: #000;
+	--raised: #111;
+	--field: #222;
+	--line: #1c1c1c;
+	--field-line: #333;
+	--text: #fff;
+	--muted: #8a8a8a;
+	--accent: #00f0ff;
+	--button: #006677;
+	--button-hover: #0099aa;
+	--hover: #00ffff22;
+	--select: #00ffff33;
+	--warn: #ffb300;
+	--bad: #ff6b6b;
+	--title-height: 40px;
+}
+html {
+	font-size: 125%;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+input,
+button {
+	font: inherit;
+	color: inherit;
+}
+input {
+	padding: 0.4rem 0.6rem;
+	border-radius: 4px;
+	border: 1px solid var(--field-line);
+	background: var(--field);
+}
+input:focus-visible,
+button:focus-visible {
+	outline: 1px solid var(--accent);
+	outline-offset: 1px;
+}
+button {
+	padding: 0.35rem 0.75rem;
+	border-radius: 4px;
+	border: 1px solid var(--field-line);
+	background: var(--field);
+	cursor: pointer;
+	transition: background 0.1s, border-color 0.1s;
+}
+button:hover {
+	background: var(--select);
+	border-color: var(--accent);
+}
+button[type='submit'],
+button.primary {
+	background: var(--button);
+	border-color: var(--button);
+	font-weight: 600;
+}
+button[type='submit']:hover,
+button.primary:hover {
+	background: var(--button-hover);
+	border-color: var(--button-hover);
+}
+button.ghost {
+	background: transparent;
+	border-color: transparent;
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+button.ghost:hover {
+	color: var(--text);
+	background: var(--hover);
+	border-color: transparent;
+}
+input[type='range'] {
+	padding: 0;
+	accent-color: var(--accent);
+}
+::-webkit-scrollbar {
+	width: 10px;
+}
+::-webkit-scrollbar-thumb {
+	background: #222;
+	border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #333;
+}
+
+/* Connection status dot (sidebar and status bar). */
+.dot {
+	display: inline-block;
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #555;
+}
+.dot.connected {
+	background: var(--accent);
+	box-shadow: 0 0 6px var(--accent);
+}
+.dot.connecting {
+	background: var(--warn);
+}
+
+/* A list that follows new messages, with the button that restarts it once paused. */
+.follow {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+}
+.resume {
+	position: absolute;
+	bottom: 0.6rem;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 0.3rem 0.9rem;
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+	background: var(--button);
+	font-size: 0.75rem;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* Explanatory text under a setting. */
+.hint {
+	margin: 0;
+	font-size: 0.72rem;
+	line-height: 1.4;
+	color: var(--muted);
+}

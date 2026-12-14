@@ -1,0 +1,43 @@
+/* Comic: halftone white panels, heavy ink outline, hard shadow and shouting names on black labels. */
+.view[data-style='comic'] ul {
+	gap: calc(1.3 * var(--u));
+}
+.view[data-style='comic'] li {
+	align-self: flex-start;
+	max-width: calc(100% - 0.8 * var(--u));
+	box-sizing: border-box;
+	padding: calc(0.7 * var(--u)) calc(1.5 * var(--u));
+	border: calc(0.5 * var(--u)) solid #000;
+	border-radius: calc(0.6 * var(--u));
+	background:
+		radial-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 25%, transparent 27%) 0 0 /
+			calc(1.6 * var(--u)) calc(1.6 * var(--u)),
+		linear-gradient(160deg, #fff 55%, #fff3a6);
+	box-shadow: calc(0.7 * var(--u)) calc(0.7 * var(--u)) 0 #000;
+	color: #111;
+	font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Comic Relief', cursive;
+	font-size: calc(3.4 * var(--u));
+	font-weight: 700;
+	text-shadow:
+		0 0 0.08em #fff,
+		0 0 0.15em #fff;
+}
+.view[data-style='comic'] li > svg {
+	filter: drop-shadow(0.05em 0.05em 0 #000);
+}
+.view[data-style='comic'] li > b {
+	margin-right: 0.45em;
+	padding: 0 0.3em;
+	background: #000;
+	box-shadow: 0.14em 0.14em 0 var(--accent);
+	font-weight: 900;
+	text-shadow: none;
+	text-transform: uppercase;
+}
+.view[data-style='comic'] li > b::after {
+	content: '!';
+}
+/* /me lines carry the user's (light) colour inline, which would vanish on white. */
+.view[data-style='comic'] li > span.action {
+	color: #111 !important;
+}

@@ -1,0 +1,36 @@
+/* Glass: smoked pane with bright bevelled edges and a wash of both platform colours. */
+.view[data-style='glass'] ul {
+	gap: calc(0.8 * var(--u));
+}
+.view[data-style='glass'] li {
+	align-self: flex-start;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: calc(0.9 * var(--u)) calc(2 * var(--u));
+	border: calc(0.2 * var(--u)) solid rgba(255, 255, 255, 0.35);
+	border-radius: calc(2.6 * var(--u));
+	/* No backdrop-filter (too slow for chat), so the pane is kept fairly opaque. */
+	background:
+		linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 45%),
+		radial-gradient(120% 140% at 0% 100%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 60%),
+		radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent2) 32%, transparent), transparent 60%),
+		rgba(24, 28, 40, 0.8);
+	box-shadow:
+		inset 0 calc(0.25 * var(--u)) 0 rgba(255, 255, 255, 0.35),
+		inset 0 calc(-0.2 * var(--u)) 0 rgba(255, 255, 255, 0.12);
+	font-family: system-ui, 'Segoe UI', sans-serif;
+	font-size: calc(3.4 * var(--u));
+	font-weight: 500;
+	text-shadow:
+		0 0.03em 0.08em rgba(0, 0, 0, 0.9),
+		0 0 0.3em rgba(0, 0, 0, 0.6);
+}
+.view[data-style='glass'] li > b {
+	margin-right: 0.35em;
+	text-shadow:
+		0 0 0.06em #000,
+		0 0.03em 0.12em #000;
+}
+.view[data-style='glass'] li > b::after {
+	color: rgba(255, 255, 255, 0.7);
+}

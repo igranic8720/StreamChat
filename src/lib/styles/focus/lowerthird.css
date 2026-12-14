@@ -1,0 +1,56 @@
+/* Lower third: broadcast banner at bottom left, name on top of the message, wipes in from the left. */
+.stage[data-style='lowerthird'] .card {
+	align-self: end;
+	justify-self: start;
+	padding: calc(1.6 * var(--u)) calc(6 * var(--u)) calc(2.4 * var(--u)) calc(3.6 * var(--u));
+	border: 0;
+	border-radius: 0;
+	background:
+		linear-gradient(var(--accent), var(--accent2)) left / calc(1.4 * var(--u)) 100% no-repeat,
+		linear-gradient(100deg, #0d1220, #1c2438);
+	box-shadow: none;
+	/* Slanted right end. */
+	clip-path: polygon(0 0, 100% 0, calc(100% - 3.5 * var(--u)) 100%, 0 100%);
+}
+.stage[data-style='lowerthird'] .card:not(.leaving) {
+	animation: focus-lowerthird-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.stage[data-style='lowerthird'] .card.leaving {
+	animation: focus-lowerthird-out 350ms ease-in both;
+}
+.stage[data-style='lowerthird'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='lowerthird'] .bar {
+	left: calc(1.4 * var(--u));
+	height: calc(0.6 * var(--u));
+	box-shadow: none;
+}
+.stage[data-style='lowerthird'] p {
+	font-family: 'Roboto Condensed', 'Arial Narrow', 'Segoe UI', system-ui, sans-serif;
+	font-weight: 500;
+	text-shadow: 0 0.04em 0.08em #000;
+}
+.stage[data-style='lowerthird'] b {
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	text-shadow: 0 0.04em 0.08em #000;
+}
+.stage[data-style='lowerthird'] b::after {
+	content: '';
+}
+.stage[data-style='lowerthird'] p > span {
+	display: block;
+}
+@keyframes focus-lowerthird-in {
+	from {
+		transform: translateX(calc(-4 * var(--u)));
+		clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+	}
+}
+@keyframes focus-lowerthird-out {
+	to {
+		opacity: 0;
+		transform: translateX(calc(-12 * var(--u)));
+	}
+}

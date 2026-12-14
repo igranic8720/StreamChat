@@ -1,0 +1,64 @@
+import type { SoundId } from '../shared/focus.ts';
+
+/** Short synthesized sounds, so there are no audio files to host. */
+export function playSound(ctx: AudioContext, id: SoundId, volume: number) {
+	if (id === 'none' || volume <= 0) return;
+	if (ctx.state === 'suspended') ctx.resume();
+	const t = ctx.currentTime;
+	const out = ctx.createGain();
+	out.gain.value = Math.min(1, Math.max(0, volume));
+	out.connect(ctx.destination);
+
+	/** A tone with an attack/decay envelope, optionally gliding between two pitches. */
+	const tone = (type: OscillatorType, from: number, to: number, start: number, dur: number, peak: number) => {
+		const osc = ctx.createOscillator();
+		const g = ctx.createGain();
+		osc.type = type;
+		osc.frequency.setValueAtTime(from, t + start);
+		if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, t + start + Math.min(dur, 0.14));
+		g.gain.setValueAtTime(0.0001, t + start);
+		g.gain.exponentialRampToValueAtTime(peak, t + start + 0.015);
+		g.gain.exponentialRampToValueAtTime(0.0001, t + start + dur);
+		osc.connect(g).connect(out);
+		osc.start(t + start);
+		osc.stop(t + start + dur + 0.05);
+	};
+
+	switch (id) {
+		case 'pop':
+			tone('sine', 420, 760, 0, 0.35, 0.35);
+			tone('sine', 630, 1140, 0.07, 0.3, 0.3);
+			break;
+		case 'ding':
+			tone('sine', 1318, 1318, 0, 0.8, 0.4);
+			tone('sine', 2637, 2637, 0, 0.4, 0.12);
+			break;
+		case 'chime':
+			[1047, 1319, 1568].forEach((f, i) => tone('triangle', f, f, i * 0.09, 0.55, 0.28));
+			break;
+		case 'blip':
+			tone('square', 880, 880, 0, 0.09, 0.14);
+			tone('square', 1320, 1320, 0.09, 0.11, 0.14);
+			break;
+		case 'whoosh': {
+			const len = Math.floor(ctx.sampleRate * 0.5);
+			const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+			const data = buf.getChannelData(0);
+			for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+			const src = ctx.createBufferSource();
+			src.buffer = buf;
+			const filter = ctx.createBiquadFilter();
+			filter.type = 'bandpass';
+			filter.Q.value = 1.2;
+			filter.frequency.setValueAtTime(300, t);
+			filter.frequency.exponentialRampToValueAtTime(3500, t + 0.4);
+			const g = ctx.createGain();
+			g.gain.setValueAtTime(0.0001, t);
+			g.gain.exponentialRampToValueAtTime(0.5, t + 0.15);
+			g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+			src.connect(filter).connect(g).connect(out);
+			src.start(t);
+			break;
+		}
+	}
+}

@@ -1,0 +1,67 @@
+/* Bubble: rounded white speech bubble with a tail, bouncing up from the bottom left. */
+.stage[data-style='bubble'] .card {
+	overflow: visible;
+	padding: calc(2.6 * var(--u)) calc(4 * var(--u)) calc(3.4 * var(--u));
+	border: calc(0.6 * var(--u)) solid var(--accent);
+	border-radius: calc(6 * var(--u));
+	background: #fff;
+	box-shadow: 0 calc(0.6 * var(--u)) calc(1.4 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+/* Tail, kept inside the stage padding. */
+.stage[data-style='bubble'] .card::before {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: calc(7 * var(--u));
+	width: calc(4 * var(--u));
+	height: calc(1.9 * var(--u));
+	background: var(--accent);
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.stage[data-style='bubble'] .card:not(.leaving) {
+	transform-origin: 10% 100%;
+	animation: focus-bubble-in 550ms cubic-bezier(0.25, 1.5, 0.4, 1) backwards;
+}
+.stage[data-style='bubble'] .card.leaving {
+	transform-origin: 10% 100%;
+	animation: focus-bubble-out 320ms cubic-bezier(0.6, -0.3, 0.7, 0.4) both;
+}
+.stage[data-style='bubble'] :is(.quote, .shine) {
+	display: none;
+}
+.stage[data-style='bubble'] .bar {
+	left: calc(6 * var(--u));
+	right: calc(6 * var(--u));
+	bottom: calc(1.2 * var(--u));
+	height: calc(0.8 * var(--u));
+	border-radius: 1em;
+	background: var(--accent);
+	box-shadow: none;
+}
+.stage[data-style='bubble'] p {
+	color: #1b1b22;
+	font-family: ui-rounded, 'SF Pro Rounded', Nunito, 'Varela Round', 'Segoe UI', system-ui, sans-serif;
+	text-shadow: none;
+}
+.stage[data-style='bubble'] p svg {
+	filter: none;
+}
+.stage[data-style='bubble'] b {
+	color: color-mix(in srgb, var(--accent) 45%, #000) !important;
+	text-shadow: none;
+}
+.stage[data-style='bubble'] b::after {
+	color: #777;
+}
+@keyframes focus-bubble-in {
+	from {
+		opacity: 0;
+		transform: scale(0);
+	}
+}
+@keyframes focus-bubble-out {
+	to {
+		opacity: 0;
+		transform: scale(0);
+	}
+}
