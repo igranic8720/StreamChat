@@ -24,6 +24,42 @@ export function playSound(ctx: AudioContext, id: SoundId, volume: number) {
 		osc.stop(t + start + dur + 0.05);
 	};
 
+	/** White noise, `seconds` long. */
+	const noise = (seconds: number) => {
+		const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * seconds), ctx.sampleRate);
+		const data = buf.getChannelData(0);
+		for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+		const src = ctx.createBufferSource();
+		src.buffer = buf;
+		return src;
+	};
+
+	/** A very short burst of filtered noise: metal on metal. */
+	const tick = (start: number, hz: number, q: number, dur: number, peak: number) => {
+		const src = noise(dur);
+		const filter = ctx.createBiquadFilter();
+		filter.type = 'bandpass';
+		filter.frequency.value = hz;
+		filter.Q.value = q;
+		const g = ctx.createGain();
+		g.gain.setValueAtTime(peak, t + start);
+		g.gain.exponentialRampToValueAtTime(0.0001, t + start + dur);
+		src.connect(filter).connect(g).connect(out);
+		src.start(t + start);
+	};
+
+	/** A pull-cord switch: the chain rattles as it is drawn, the switch clunks, then snaps back. */
+	const pull = () => {
+		[0, 0.018, 0.031, 0.049].forEach((at, i) => tick(at, 4200 + i * 300, 4, 0.012, 0.25));
+		// The clunk, timed to the Neon look's first flash, with a little body and ring.
+		tick(0.085, 2100, 1.5, 0.035, 1.2);
+		tone('sine', 190, 90, 0.085, 0.07, 0.4);
+		tone('triangle', 2900, 2900, 0.085, 0.09, 0.07);
+		// The cord let go.
+		tick(0.23, 3100, 2, 0.025, 0.7);
+		tone('triangle', 3900, 3900, 0.23, 0.18, 0.04);
+	};
+
 	switch (id) {
 		case 'pop':
 			tone('sine', 420, 760, 0, 0.35, 0.35);
@@ -41,12 +77,7 @@ export function playSound(ctx: AudioContext, id: SoundId, volume: number) {
 			tone('square', 1320, 1320, 0.09, 0.11, 0.14);
 			break;
 		case 'whoosh': {
-			const len = Math.floor(ctx.sampleRate * 0.5);
-			const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-			const data = buf.getChannelData(0);
-			for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
-			const src = ctx.createBufferSource();
-			src.buffer = buf;
+			const src = noise(0.5);
 			const filter = ctx.createBiquadFilter();
 			filter.type = 'bandpass';
 			filter.Q.value = 1.2;
@@ -60,5 +91,8 @@ export function playSound(ctx: AudioContext, id: SoundId, volume: number) {
 			src.start(t);
 			break;
 		}
+		case 'neon':
+			pull();
+			break;
 	}
 }

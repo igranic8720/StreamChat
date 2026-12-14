@@ -16,6 +16,9 @@
 	const hub = new ChatHub();
 	const prefs = new Preferences(app);
 
+	// A message from a chat that is no longer connected leaves the stream overlay too.
+	hub.onclose = (platform) => app.featured?.platform === platform && app.feature(null);
+
 	let inputs = $state<Record<Platform, string>>({ twitch: '', youtube: '', kick: '' });
 	let sidebarOpen = $state(true);
 
@@ -23,6 +26,14 @@
 		if (!hub.connect(platform, value)) return;
 		inputs[platform] = hub.chats[platform].channel;
 		prefs.saveChannel(platform, inputs[platform]);
+	}
+
+	// Disconnecting on purpose also forgets the channel, so it doesn't come back on the next start.
+	// (Closing the app or losing the connection keeps it.)
+	function disconnect(platform: Platform) {
+		hub.chats[platform].disconnect();
+		inputs[platform] = '';
+		prefs.saveChannel(platform, '');
 	}
 
 	// Esc clears the focused message.
@@ -58,7 +69,7 @@
 	<TitleBar hasFeatured={!!app.featured} {sidebarOpen} ontogglesidebar={() => (sidebarOpen = !sidebarOpen)} onclear={() => app.feature(null)} />
 	<div class="main">
 		{#if sidebarOpen}
-			<Sidebar {hub} {app} {prefs} bind:inputs onconnect={connect} />
+			<Sidebar {hub} {app} {prefs} bind:inputs onconnect={connect} ondisconnect={disconnect} />
 		{/if}
 		<MessageList messages={hub.shown} featured={app.featured} onpick={(msg) => app.toggle(msg)} />
 		{#if prefs.lane}

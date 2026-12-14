@@ -4,7 +4,7 @@
 	import type { SseChat } from '#lib/client/sse-chat.svelte.ts';
 	import type { Platform } from '#lib/shared/types.ts';
 
-	let { platform, chat, value = $bindable(''), onconnect }: { platform: Platform; chat: SseChat; value?: string; onconnect: (value: string) => void } = $props();
+	let { platform, chat, value = $bindable(''), onconnect, ondisconnect }: { platform: Platform; chat: SseChat; value?: string; onconnect: (value: string) => void; ondisconnect: () => void } = $props();
 	const info = $derived(PLATFORMS[platform]);
 	const live = $derived(chat.status !== 'disconnected');
 </script>
@@ -25,7 +25,7 @@
 	<input bind:value placeholder={info.placeholder} aria-label={info.label} />
 	<div class="row">
 		<button type="submit">{live ? 'Reconnect' : 'Connect'}</button>
-		{#if live}<button type="button" class="ghost" onclick={() => chat.disconnect()}>Disconnect</button>{/if}
+		{#if live}<button type="button" class="ghost" onclick={ondisconnect}>Disconnect</button>{/if}
 	</div>
 	{#if chat.error}<p class="error">{chat.error}</p>{/if}
 </form>

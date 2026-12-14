@@ -74,7 +74,8 @@ function openWindow() {
 	});
 	// Links to other sites open in the normal browser, and the window never navigates away from the app.
 	win.webContents.setWindowOpenHandler(({ url }) => {
-		shell.openExternal(url);
+		// Chat links end up here: hand only web addresses to the system, never file: or app schemes.
+		if (/^https?:\/\//i.test(url)) shell.openExternal(url);
 		return { action: 'deny' };
 	});
 	win.webContents.on('will-navigate', (e, url) => {

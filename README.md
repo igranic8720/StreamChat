@@ -18,6 +18,9 @@ URL), then add Browser sources in OBS using the two "Copy URL" buttons:
 | `http://127.0.0.1:5757/chat` | Live chat, transparent, scales with the source size. |
 | `http://127.0.0.1:5757/focused` | The message you clicked, with a sound. `Esc` clears it. |
 
+Channels still connected when you close the app reconnect on the next start; **Disconnect** forgets
+one. The lists only hold messages from connected chats.
+
 Start StreamChat before OBS. After that the overlays reload themselves whenever the app restarts.
 
 ### Sidebar settings
@@ -28,6 +31,9 @@ Start StreamChat before OBS. After that the overlays reload themselves whenever 
 | Focused message | Sound, volume, and how long the message stays up. | Pop, 80%, 10s |
 | Chat speed | Slows the list, and optionally the `/chat` overlay, when chat is fast. Skipping messages is opt-in. | List: 6/s. Overlay: off |
 | Emote lane | Puts emote-only messages in their own column. | Off |
+
+Links in the list open in your browser; point at one to see where it really goes. They are not
+clickable in the overlays.
 
 The list holds still while your pointer is over it. If you scroll, it stays put until you press **Resume**.
 

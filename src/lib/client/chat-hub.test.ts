@@ -78,6 +78,24 @@ describe('ChatHub', () => {
 		expect(hub.skipped).toBe(0);
 	});
 
+	it('drops the messages of a chat that closes, on purpose or not', () => {
+		const hub = new ChatHub();
+		const closed = vi.fn();
+		hub.onclose = closed;
+		hub.connect('twitch', 'a');
+		const twitch = source();
+		hub.connect('kick', 'b');
+		const kick = source();
+		deliver(twitch, msg('t', 1));
+		deliver(kick, msg('k', 2));
+		hub.chats.twitch.disconnect();
+		hub.chats.twitch.disconnect();
+		expect(ids(hub.shown)).toEqual(['k']);
+		kick.onerror!();
+		expect([ids(hub.shown), ids(hub.messages)]).toEqual([[], []]);
+		expect(closed.mock.calls).toEqual([['twitch'], ['kick']]);
+	});
+
 	it('reconnecting and disconnecting', () => {
 		const hub = new ChatHub();
 		hub.connect('twitch', 'a');

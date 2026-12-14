@@ -15,6 +15,7 @@ export class SseChat {
 
 	#platform: Platform;
 	#onBatch: (batch: ChatMessage[]) => void;
+	#onClose: () => void;
 	#es: EventSource | null = null;
 	#buffer: ChatMessage[] = [];
 	#timer: ReturnType<typeof setTimeout> | undefined;
@@ -22,9 +23,10 @@ export class SseChat {
 	#recent: number[] = [];
 	#sampler: ReturnType<typeof setInterval> | undefined;
 
-	constructor(platform: Platform, onBatch: (batch: ChatMessage[]) => void) {
+	constructor(platform: Platform, onBatch: (batch: ChatMessage[]) => void, onClose: () => void) {
 		this.#platform = platform;
 		this.#onBatch = onBatch;
+		this.#onClose = onClose;
 	}
 
 	/** `channel` must already be valid (see `normalizeChannel`). */
@@ -52,6 +54,7 @@ export class SseChat {
 	}
 
 	disconnect() {
+		const wasOpen = !!this.#es;
 		this.#es?.close();
 		this.#es = null;
 		this.status = 'disconnected';
@@ -63,6 +66,7 @@ export class SseChat {
 		this.#count = 0;
 		this.#recent = [];
 		this.rate = 0;
+		if (wasOpen) this.#onClose();
 	}
 
 	#sample() {

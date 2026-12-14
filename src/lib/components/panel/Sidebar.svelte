@@ -16,20 +16,22 @@
 		app,
 		prefs,
 		inputs = $bindable(),
-		onconnect
+		onconnect,
+		ondisconnect
 	}: {
 		hub: ChatHub;
 		app: AppState;
 		prefs: Preferences;
 		inputs: Record<Platform, string>;
 		onconnect: (platform: Platform, value: string) => void;
+		ondisconnect: (platform: Platform) => void;
 	} = $props();
 </script>
 
 <aside>
 	<Section title="Connections">
 		{#each PLATFORM_IDS as id (id)}
-			<ConnectionCard platform={id} chat={hub.chats[id]} bind:value={inputs[id]} onconnect={(v) => onconnect(id, v)} />
+			<ConnectionCard platform={id} chat={hub.chats[id]} bind:value={inputs[id]} onconnect={(v) => onconnect(id, v)} ondisconnect={() => ondisconnect(id)} />
 		{/each}
 	</Section>
 	<Section title="Overlay style"><OverlayStyleSettings look={prefs.look} onchange={(next) => prefs.setLook(next)} /></Section>

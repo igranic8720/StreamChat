@@ -1,4 +1,4 @@
-export type SoundId = 'pop' | 'ding' | 'chime' | 'blip' | 'whoosh' | 'none';
+export type SoundId = 'pop' | 'ding' | 'chime' | 'blip' | 'whoosh' | 'neon' | 'none';
 
 export const SOUNDS: { id: SoundId; label: string }[] = [
 	{ id: 'pop', label: 'Pop' },
@@ -6,6 +6,7 @@ export const SOUNDS: { id: SoundId; label: string }[] = [
 	{ id: 'chime', label: 'Chime' },
 	{ id: 'blip', label: 'Blip' },
 	{ id: 'whoosh', label: 'Whoosh' },
+	{ id: 'neon', label: 'Pull cord' },
 	{ id: 'none', label: 'Silent' }
 ];
 

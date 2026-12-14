@@ -19,7 +19,8 @@ function append(list: ChatMessage[], added: ChatMessage[], max = MAX_MESSAGES) {
 }
 
 /**
- * All platforms' chats merged into one time-ordered list.
+ * All platforms' chats merged into one time-ordered list. Only connected platforms are in it: a
+ * platform's messages are dropped when its connection closes, whether on purpose or not.
  *
  * `messages` is everything received. `shown` is what a list on screen should draw: the same, minus
  * the emote lane's messages, and slowed down if `setPace` says so.
@@ -35,7 +36,10 @@ export class ChatHub {
 	/** Messages left out of `shown` because chat was faster than the pace. */
 	skipped = $state(0);
 
-	readonly chats = Object.fromEntries(PLATFORM_IDS.map((id) => [id, new SseChat(id, (batch) => this.#add(batch))])) as Record<Platform, SseChat>;
+	readonly chats = Object.fromEntries(PLATFORM_IDS.map((id) => [id, new SseChat(id, (batch) => this.#add(batch), () => this.#closed(id))])) as Record<Platform, SseChat>;
+
+	/** Called after a platform's connection closes and its messages are gone. */
+	onclose?: (platform: Platform) => void;
 
 	/** Feed bursts in gradually even when chat speed isn't limited (the /chat overlay). */
 	#spread: boolean;
@@ -63,7 +67,6 @@ export class ChatHub {
 			chat.error = PLATFORMS[platform].invalid;
 			return false;
 		}
-		this.#forget(platform);
 		this.#historyUntil[platform] = Date.now() + HISTORY_MS;
 		chat.connect(channel);
 		return true;
@@ -114,13 +117,14 @@ export class ChatHub {
 		}
 	}
 
-	/** Drops one platform's messages everywhere (before connecting it afresh). */
-	#forget(platform: Platform) {
+	/** Drops one platform's messages everywhere. */
+	#closed(platform: Platform) {
 		const other = (m: ChatMessage) => m.platform !== platform;
 		this.messages = this.messages.filter(other);
 		this.shown = this.shown.filter(other);
 		this.lane = this.lane.filter(other);
 		this.#queue?.remove((m) => !other(m));
+		this.onclose?.(platform);
 	}
 
 	#add(batch: ChatMessage[]) {

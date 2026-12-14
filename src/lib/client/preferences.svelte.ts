@@ -46,7 +46,10 @@ export class Preferences {
 		this.#app.publish('pace', this.pace);
 		this.#app.publish('look', this.look);
 		// Older saves had no message time.
-		const focus = validateFocus({ ...DEFAULT_FOCUS, ...read(KEY.focus) });
+		const saved = { ...DEFAULT_FOCUS, ...read(KEY.focus) };
+		// The pull cord briefly had variants with a hum ("neon1" to "neon5").
+		if (/^neon\d$/.test(saved.sound)) saved.sound = 'neon';
+		const focus = validateFocus(saved);
 		if (focus) this.#app.publish('settings', focus);
 	}
 
